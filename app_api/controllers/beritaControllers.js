@@ -9,4 +9,16 @@ const getAllBerita = async (req, res) => {
     }
 };
 
-module.exports = { getAllBerita };
+const createBerita = async (req, res)=> {
+    const berita = new beritaSchema({
+        judul: req.body.judul,
+        deskripsi: req.body.deskripsi,
+        isi: req.body.isi,
+        tanggal: req.body.tanggal
+    })
+    
+    const hasil = await berita.save();
+    res.status(201).json(hasil);
+}
+
+module.exports = { getAllBerita, createBerita };
