@@ -8,9 +8,13 @@ const connectDB = require("./app_api/models/db")
 connectDB();
 var cors = require('cors');
 
-
 //route app_api
+const fakultasRouterAPI = require('./app_api/routes/fakultas');
 const beritaRouterAPI = require('./app_api/routes/berita');
+const prodiRouterAPI = require('./app_api/routes/prodi');
+const mahasiswaRouterAPI = require('./app_api/routes/mahasiswa');
+const menuRouterAPI = require('./app_api/routes/menu');
+const kategoriRouterAPI = require('./app_api/routes/kategori');
 
 //route app_server
 var indexRouter = require('./app_server/routes/index');
@@ -32,7 +36,12 @@ app.use(expressLayouts);
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/api/fakultas', fakultasRouterAPI); // API route
 app.use('/api/berita', beritaRouterAPI);
+app.use('/api/prodi', prodiRouterAPI);
+app.use('/api/mahasiswa', mahasiswaRouterAPI);
+app.use('/api/menu', menuRouterAPI);
+app.use('/api/kategori', kategoriRouterAPI);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
